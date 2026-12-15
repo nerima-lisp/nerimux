@@ -53,7 +53,7 @@
   "Bind a renderer session, its pane, and screen for copy-mode rendering tests.
    Copy-mode position text and line-number gutters have no config surface any
    more (R2.2/R2.3: both were fixed values or retired outright per
-   docs/notes/workspace-requirements.md §1.4/§R6.8), so there is nothing left
+   docs/notes/workspace-requirements.org §1.4/§R6.8), so there is nothing left
    to isolate here beyond building the fixture itself."
   `(let* ((,session-var (make-renderer-test-session ,w ,h :content ,content))
           (,pane-var
