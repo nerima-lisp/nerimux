@@ -10,20 +10,20 @@
     # alter this repository's inputs without a lock-file update.
     # Share nixpkgs with the sibling flake to avoid duplicate inputs.
     cl-weave = {
-      url = "github:nerima-lisp/cl-weave/v1.4.0";
+      url = "github:nerima-lisp/cl-weave/v1.7.0";
       inputs.nixpkgs.follows = "nixpkgs";
       # cl-weave's transitive development tool follows the project release.
-      inputs.paredit-cli.url = "github:nerima-lisp/paredit-cli/v1.6.3";
+      inputs.paredit-cli.url = "github:nerima-lisp/paredit-cli/v1.7.5";
     };
     paredit-cli = {
-      url = "github:nerima-lisp/paredit-cli/v1.6.3";
+      url = "github:nerima-lisp/paredit-cli/v1.7.5";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     # Consume sibling packages as source checkouts and register them with ASDF.
     # A non-flake input has no nested nixpkgs to follow.
     cl-cli = {
-      url = "github:nerima-lisp/cl-cli/v1.4.0";
+      url = "github:nerima-lisp/cl-cli/v1.5.0";
       flake = false;
     };
     cl-date-kit = {
@@ -35,7 +35,7 @@
       flake = false;
     };
     cl-tty-kit = {
-      url = "github:nerima-lisp/cl-tty-kit/v1.6.1";
+      url = "github:nerima-lisp/cl-tty-kit/v1.10.0";
       flake = false;
     };
     cl-process-kit = {
@@ -48,7 +48,7 @@
       flake = false;
     };
     cl-concurrent-kit = {
-      url = "github:nerima-lisp/cl-concurrent-kit/v0.6.1";
+      url = "github:nerima-lisp/cl-concurrent-kit/v0.8.0";
       flake = false;
     };
     cl-boundary-kit = {
@@ -81,6 +81,12 @@
       url = "github:numtide/treefmt-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # The site renderer behind `packages.docs`.
+    orgsite = {
+      url = "github:nerima-lisp/orgsite/v0.1.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -103,6 +109,7 @@
       cl-tui-kit,
       cl-vcs-kit,
       treefmt-nix,
+      orgsite,
       ...
     }:
     let
@@ -406,27 +413,28 @@
 
           default = nerimux;
 
-          # Build the published docs offline with strict link and nav checks.
-          # docs/notes contains unpublished working records.
+          # Build the published docs offline; orgsite rejects broken links and
+          # pages missing from the navigation. docs/notes contains unpublished
+          # working records.
           docs = pkgs.stdenvNoCC.mkDerivation {
             pname = "nerimux-docs";
             inherit version;
             src = pkgs.lib.fileset.toSource {
               root = ./docs;
               fileset = pkgs.lib.fileset.unions [
-                ./docs/mkdocs.yml
+                ./docs/orgsite.org
                 ./docs/src
               ];
             };
-            nativeBuildInputs = [ pkgs.python3Packages.mkdocs-material ];
+            nativeBuildInputs = [ orgsite.packages.${system}.default ];
             buildPhase = ''
               runHook preBuild
-              mkdocs build --strict --config-file mkdocs.yml --site-dir "$out"
+              orgsite build "$PWD" "$out"
               runHook postBuild
             '';
             dontInstall = true;
             meta = {
-              description = "Rendered MkDocs (Material) documentation for nerimux";
+              description = "Rendered orgsite documentation for nerimux";
               homepage = "https://github.com/nerima-lisp/nerimux";
               license = pkgs.lib.licenses.mit;
             };
@@ -495,7 +503,7 @@
 
           formatting = treefmtEval.${system}.config.build.check self;
 
-          # Build documentation with mkdocs --strict so broken links fail the check.
+          # Build documentation with orgsite so broken links fail the check.
           docs = self.packages.${system}.docs;
 
           read-check = mkStaticCheck "read-check" "${sbcl}/bin/sbcl --script scripts/checks/read-check.lisp";
@@ -660,7 +668,7 @@
                 exec ${paredit-cli.packages.${system}.default}/bin/paredit "$@"
               '')
               pkgs.coreutils
-              pkgs.python3Packages.mkdocs-material
+              orgsite.packages.${system}.default
             ];
             NERIMUX_SIBLING_REGISTRY = siblingRegistry system;
             shellHook = ''

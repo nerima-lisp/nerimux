@@ -1,0 +1,14 @@
+#+TITLE: nerimux
+#+DESCRIPTION: A workspace-oriented terminal multiplexer in Common Lisp
+#+SITE_URL: https://nerima-lisp.github.io/nerimux/
+#+REPO_URL: https://github.com/nerima-lisp/nerimux
+
+- [[file:src/index.org][Home]]
+- [[file:src/getting-started.org][Getting started]]
+- Guide
+  - [[file:src/guide/sibling-libraries.org][Dogfooded sibling libraries]]
+  - [[file:src/guide/development-rules.org][Development rules]]
+- Reference
+  - [[file:src/reference/architecture.org][Architecture]]
+  - [[file:src/reference/security-model.org][Security model]]
+- [[file:src/benchmarks.org][Benchmarks]]
