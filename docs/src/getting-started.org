@@ -121,7 +121,7 @@ The second line does not change: =n/p move  v/q back  g refresh  ? menu  $ log  
 | =w= | Worktree | the submenu below                                                                                                                                                                                       |
 | =?= | Dispatch | opens any of the above; =k= opens the full-screen help view                                                                                                                                             |
 
-*** The =w= submenu
+** The =w= submenu
 | Key | Action                                                  |
 |-----+---------------------------------------------------------|
 | =c= | Create a worktree and open a shell in it                |
