@@ -98,8 +98,3 @@
          (:file "server-multi-modal-stack-tests")
          (:file "attach-selector-resolution-tests")
          (:file "client-receive-tests")))))))
-
-(defmacro define-system-with-nerimux-test-components (name &rest options)
-  (append (list (intern "DEFSYSTEM" "ASDF") name)
-          options
-          (list :components *nerimux-test-components*)))

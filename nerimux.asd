@@ -139,7 +139,7 @@
   :entry-point "nerimux:main"
   :in-order-to ((test-op (test-op "nerimux/test"))))
 
-(cl-user::define-system-with-nerimux-test-components "nerimux/test"
+(defsystem "nerimux/test"
   :description "Test suite for nerimux, authored natively in cl-weave"
   :author "takeokunn <bararararatty@gmail.com>"
   :maintainer "takeokunn <bararararatty@gmail.com>"
@@ -160,6 +160,7 @@
                "nerimux-vcs/test"
                "nerimux-commands/test"
                "nerimux-renderer/test")
+  :components #.cl-user::*nerimux-test-components*
   :perform (test-op (op c)
              (declare (ignore op c))
              (funcall (find-symbol "RUN-TESTS" (find-package "NERIMUX/TEST")))))
