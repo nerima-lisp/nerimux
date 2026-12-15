@@ -67,7 +67,7 @@ emulator の周辺機能は「消せる機能」ではなく端末としての�
 | prefix キー       | action                                               |
 |-------------------+------------------------------------------------------|
 | =C-q -=           | 上下に分割（区切り線が水平）。 =layout.lisp= の =:v= |
-| =C-q= pipe key    | 左右に分割（区切り線が垂直）。 =layout.lisp= の =:h= |
+| =C-q= \vert{}     | 左右に分割（区切り線が垂直）。 =layout.lisp= の =:h= |
 | =C-q x=           | pane を閉じる                                        |
 | =C-q z=           | zoom を切り替える                                    |
 | =C-q h/j/k/l=     | pane のフォーカス移動                                |
@@ -339,7 +339,7 @@ R6.1 worktree 行に複数の状態トークンを表示する。 =MISSING= / =B
 
 R6.2 *refresh 状態を表示する。* refresh 中は古い値を残したまま =refreshing= を付け、 失敗した対象は =stale= / =UNKNOWN= として残す。VCS の refresh は既に async （ =refresh-workspace-organizations-async= ）なので、状態を conn に持って描画すればよい。 *初回スキャン中は空の tree と =scanning...= を出す* （ =server-multi.lisp:231= で開始）。
 
-R6.3 tree を org → repo → worktree → *window → pane* の 5 階層にする。 **初期状態は全折りたたみ（organization の行のみ）**とし、Enter で開閉する。 開閉状態は refresh をまたいで保ち、server が生きている間は detach / attach をまたいでも 保つ。永続化はしない。
+R6.3 tree を org → repo → worktree → *window → pane* の 5 階層にする。 *初期状態は全折りたたみ（organization の行のみ）* とし、Enter で開閉する。 開閉状態は refresh をまたいで保ち、server が生きている間は detach / attach をまたいでも 保つ。永続化はしない。
 
 - org / repo 行の Enter は展開・折りたたみ。
 - worktree 行の Enter は *直前にいた window / pane に戻る* （worktree ごとに最後に フォーカスした pane を覚える）。無ければ新しい pane を作る。
